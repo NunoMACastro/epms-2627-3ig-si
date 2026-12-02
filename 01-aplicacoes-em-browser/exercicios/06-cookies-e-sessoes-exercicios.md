@@ -2,7 +2,7 @@
 
 # Ficha de exercícios: cookies e sessões
 
-Praticas, no servidor da biblioteca, uma sessão que guarda, para cada browser, os últimos livros vistos. Os exercícios 1 a 6 são obrigatórios, por esta ordem. Os exercícios 1, 2 e 6 respondem-se no `respostas-06.md`, um ficheiro de texto da tua pasta de Sistemas de Informação que não fica dentro do projeto `biblioteca`. Começa cada resposta pelo exercício e pela alínea, como 2.3. Entrega o `respostas-06.md`, o `server.js`, a pasta `views` e o `.env.example` da biblioteca, e nunca o `.env`, que tem o segredo. Para rever: o [guia do tema](../06-cookies-e-sessoes.md).
+Praticas, no servidor da biblioteca, uma sessão que guarda, para cada browser, os últimos livros vistos. Os exercícios 1 a 6 são obrigatórios, por esta ordem. Os exercícios 1, 2 e 6 respondem-se no `respostas-06.md`, um ficheiro de texto da tua pasta de Sistemas de Informação que não fica dentro do projeto `biblioteca`. Começa cada resposta pelo exercício e pela alínea, como 2.3. Entrega o `respostas-06.md`, o `server.js`, a pasta `views` e o `.env.example` da biblioteca, e nunca o `.env`, que tem o segredo. Para rever: o [guia do tema](../06-cookies-e-sessoes.md) e o [laboratório](../laboratorios/06-cookies-e-sessoes-laboratorio.md).
 
 ## O cenário
 

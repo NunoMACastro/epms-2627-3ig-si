@@ -4,7 +4,7 @@
 
 Neste guia, o catálogo de equipamentos do tema 05 ganha um pedido em curso. Juntas-lhe o projetor, navegas pelo catálogo, juntas o portátil e, no fim, escreves o teu nome uma vez e confirmas tudo, ou cancelas. Vês como o servidor guarda um pedido separado para cada browser, com um cookie e uma sessão. Vês também como se protege esse cookie e porque é que uma sessão não diz quem és.
 
-Usa o HTTP sem estado do tema 01, a validação do tema 05 e o `.env` de Linguagens de Programação. Rever: [O servidor não se lembra de ti](01-do-pedido-a-resposta.md#o-servidor-não-se-lembra-de-ti), [A função que valida a reserva](05-formularios-e-validacao.md#a-função-que-valida-a-reserva) e [O ficheiro .env guarda a configuração deste computador](https://github.com/NunoMACastro/epms-2627-3ig-lp/blob/main/01-acesso-a-dados/03-arquitetura-e-setup-node.md#o-ficheiro-env-guarda-a-configuração-deste-computador). Para praticar: [ficha de exercícios](exercicios/06-cookies-e-sessoes-exercicios.md).
+Usa o HTTP sem estado do tema 01, a validação do tema 05 e o `.env` de Linguagens de Programação. Rever: [O servidor não se lembra de ti](01-do-pedido-a-resposta.md#o-servidor-não-se-lembra-de-ti), [A função que valida a reserva](05-formularios-e-validacao.md#a-função-que-valida-a-reserva) e [O ficheiro .env guarda a configuração deste computador](https://github.com/NunoMACastro/epms-2627-3ig-lp/blob/main/01-acesso-a-dados/03-arquitetura-e-setup-node.md#o-ficheiro-env-guarda-a-configuração-deste-computador). Para praticar: [laboratório](laboratorios/06-cookies-e-sessoes-laboratorio.md) e [ficha de exercícios](exercicios/06-cookies-e-sessoes-exercicios.md).
 
 ## Neste guia
 

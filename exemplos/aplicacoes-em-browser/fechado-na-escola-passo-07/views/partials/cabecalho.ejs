@@ -1,0 +1,18 @@
+<%# O início de todas as páginas do jogo. Usa o titulo da página que o inclui
+    e a cenaAtual, que o res.locals dá a todos os modelos. %>
+<!doctype html>
+<html lang="pt">
+  <head>
+    <meta charset="utf-8">
+    <title><%= titulo %> | Fechado na escola</title>
+  </head>
+  <body>
+    <nav>
+      <a href="/">Início</a>
+      <a href="/cenas/nova">Nova cena</a>
+      <%# Só com uma partida em curso: leva à última cena do percurso. %>
+      <% if (cenaAtual) { %>
+        <a href="/cenas/<%= cenaAtual %>">Continuar a partida</a>
+      <% } %>
+    </nav>
+    <h1><%= titulo %></h1>
