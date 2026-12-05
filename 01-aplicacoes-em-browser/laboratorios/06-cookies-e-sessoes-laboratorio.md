@@ -4,7 +4,9 @@
 
 ## O que vais construir
 
-Vais fazer o passo 7 de Fechado na escola: o jogo passa a lembrar-se da partida de cada browser. A página de cada cena mostra "Por onde passaste", e o menu leva-te de volta à cena onde estavas.
+Vais fazer o passo 7 de Fechado na escola: o jogo lembra-se da partida de cada browser e ganha um aspeto, que vem pronto. Cada cena mostra "Por onde passaste", e o menu leva-te à cena onde estavas.
+
+![A página "A sala 12" no fim do passo 7: uma folha de caderno numa mesa escura, com as escolhas, "Por onde passaste" e o botão "Desistir e voltar ao início".](../../imagens/fechado-na-escola-passo-07-resultado.png)
 
 ```text
 fechado-na-escola/
@@ -13,16 +15,18 @@ fechado-na-escola/
 ├── contrato-da-api.md                 não muda
 ├── package.json                       ganha o express-session
 ├── package-lock.json                  ganha o express-session
+├── public/
+│   └── estilos.css                    novo: o aspeto do jogo, copiado do exemplo
 ├── views/
-│   ├── cena-nova.ejs                  não muda
-│   ├── inicio.ejs                     não muda
+│   ├── cena-nova.ejs                  a ajuda no campo do código e a etiqueta da escolha
+│   ├── inicio.ejs                     o botão "Começar"; a pergunta passa a título
 │   ├── cena.ejs                       as escolhas em POST, "Por onde passaste" e os botões que terminam a partida
-│   ├── erro.ejs                       não muda
+│   ├── erro.ejs                       o botão "Voltar ao início"
 │   └── partials/
-│       ├── cabecalho.ejs              o menu ganha "Continuar a partida"
-│       └── rodape.ejs                 não muda
+│       ├── cabecalho.ejs              o aspeto, o nome do jogo e "Continuar a partida"
+│       └── rodape.ejs                 fecha a folha onde fica cada página
 └── src/
-    ├── server.js                      o segredo, o middleware das sessões e a cena atual para todas as páginas
+    ├── server.js                      a pasta public, o segredo, o middleware das sessões e a cena atual para todas as páginas
     ├── seed.js                        não muda
     ├── medir-procura.js               não muda
     ├── db/
@@ -35,7 +39,7 @@ fechado-na-escola/
     │   └── cenas.service.js           não muda
     ├── controllers/
     │   ├── cenas.controller.js        não muda
-    │   └── paginas.controller.js      o percurso na sessão e o fim da partida
+    │   └── paginas.controller.js      a pergunta da página inicial, o percurso na sessão e o fim da partida
     └── rotas/
         ├── cenas.rotas.js             não muda
         └── paginas.rotas.js           as escolhas em POST e o fim da partida
@@ -92,7 +96,108 @@ fechado-na-escola/
 
 5. No browser, numa janela normal, abre as ferramentas de programador no separador "Rede" ("Network", com o browser em inglês). Confirma que "Disable cache" (desativar a cache) está marcado, como nos passos anteriores.
 
-Se continuas o laboratório numa aula seguinte, repete os passos 3 a 5 e retoma na fase em que paraste. As partidas não passam de uma aula para a outra: a partir da fase 5, o jogo guarda-as na memória e perde-as quando para. Se a fase onde retomas fala de uma partida que já não tens, faz outra, com as escolhas que o texto diz.
+6. O jogo ganha agora o seu aspeto, numa folha de estilos que não precisas de escrever. Na raiz do jogo, ao lado da pasta `views`, cria a pasta `public` e, dentro dela, o ficheiro `estilos.css`. Abre no GitHub o [estilos.css do exemplo do passo 7](../../exemplos/aplicacoes-em-browser/fechado-na-escola-passo-07/public/estilos.css) e carrega no botão "Raw", por cima do código, que mostra só o texto. Copia-o todo (Ctrl+A e Ctrl+C; no Mac, Cmd+A e Cmd+C), cola-o no teu `estilos.css` e guarda.
+
+7. No `src/server.js`, a seguir à linha `app.set("view engine", "ejs");`, deixa uma linha em branco e acrescenta:
+
+   ```js
+   // Os ficheiros que vão tal como estão para o browser, como o estilos.css,
+   // ficam na pasta public. Um pedido a /estilos.css recebe public/estilos.css.
+   // Fica antes do registo: estes pedidos têm resposta aqui, e não enchem o terminal.
+   app.use(express.static("public"));
+   ```
+
+   Guarda e confirma que o jogo reiniciou. No browser, abre `http://localhost:3000/estilos.css`. O que deves ver: o texto da folha de estilos, que começa por `/* public/estilos.css: o aspeto de Fechado na escola.` Se aparecer "Página não encontrada", vê [A página aparece sem o aspeto do jogo](#a-página-aparece-sem-o-aspeto-do-jogo).
+
+8. Substitui o conteúdo do `views/partials/cabecalho.ejs` por este, que liga a folha de estilos, põe o nome do jogo no menu e abre a folha de caderno onde fica cada página:
+
+   ```ejs
+   <%# O início de todas as páginas do jogo. Usa o titulo da página que o inclui. %>
+   <!doctype html>
+   <html lang="pt">
+     <head>
+       <meta charset="utf-8">
+       <%# Sem esta linha, o telemóvel desenha a página como num ecrã largo e encolhe-a. %>
+       <meta name="viewport" content="width=device-width, initial-scale=1">
+       <title><%= titulo %> | Fechado na escola</title>
+       <%# O aspeto do jogo está no public/estilos.css, que o servidor envia tal como
+           está. As classes das páginas, como escolhas e percurso, são as que ele usa. %>
+       <link rel="stylesheet" href="/estilos.css">
+     </head>
+     <body>
+       <nav>
+         <span class="nome-do-jogo">Fechado na escola</span>
+         <a href="/">Início</a>
+         <a href="/cenas/nova">Nova cena</a>
+       </nav>
+       <%# A folha de caderno, onde fica cada página. O rodapé fecha-a. %>
+       <main>
+         <h1><%= titulo %></h1>
+   ```
+
+   E o do `views/partials/rodape.ejs` por este. O rodapé deixa de ter texto: só fecha a folha.
+
+   ```ejs
+   <%# O fim de todas as páginas do jogo: fecha a folha, que o cabeçalho abriu. %>
+       </main>
+     </body>
+   </html>
+   ```
+
+   Guarda os dois ficheiros.
+
+9. A página inicial passa a abrir com a pergunta do jogo. No `src/controllers/paginas.controller.js`, na `mostrarInicio`, substitui `res.render("inicio", { titulo: "Início" });` por:
+
+   ```js
+     res.render("inicio", { titulo: "Consegues sair sem que ninguém dê por ti?" });
+   ```
+
+   Substitui o conteúdo do `views/inicio.ejs` por este, sem a pergunta, que passou a título:
+
+   ```ejs
+   <%# A página inicial do jogo, com a ligação para a primeira cena. %>
+   <%- include("partials/cabecalho") %>
+       <p>Adormeceste a estudar na biblioteca, e a escola fechou contigo lá dentro.</p>
+       <p><a href="/cenas/inicio" class="botao">Começar</a></p>
+   <%- include("partials/rodape") %>
+   ```
+
+   E no `views/erro.ejs`, substitui `<p><a href="/">Voltar ao início</a></p>` por:
+
+   ```ejs
+       <p><a href="/" class="botao">Voltar ao início</a></p>
+   ```
+
+   A classe `botao` dá às duas ligações o desenho de um botão. Guarda os três ficheiros: o jogo reinicia, por causa do controller.
+
+10. No `views/cena.ejs`, três elementos ganham as classes que a folha de estilos usa:
+
+    - `<p><%= cena.texto %></p>` passa a `<p class="texto-da-cena"><%= cena.texto %></p>`;
+    - `<p>A partida acabou.</p>` passa a `<p class="fim">A partida acabou.</p>`;
+    - nas escolhas, o `<ol>` passa a `<ol class="escolhas">`.
+
+    Guarda.
+
+11. No `views/cena-nova.ejs`, o aviso e duas etiquetas mudam. Substitui `<p><strong>A cena não foi criada. Corrige os campos assinalados.</strong></p>` por:
+
+    ```ejs
+          <p class="aviso">A cena não foi criada. Corrige os campos assinalados.</p>
+    ```
+
+    Na etiqueta do código, substitui a linha `<label for="codigo">Código da cena, como sala-13` por estas duas, com a ajuda por baixo do nome do campo:
+
+    ```ejs
+            <label for="codigo">Código da cena
+              <span class="ajuda">Curto e sem espaços, como sala-13. Fica no endereço da cena.</span>
+    ```
+
+    E na etiqueta da escolha, troca `Texto da escolha` por `O que o jogador pode fazer`. Guarda.
+
+12. Abre `http://localhost:3000/`. O que deves ver: o nome do jogo e o menu numa mesa escura, e a página numa folha de caderno quadriculado. O título é a pergunta "Consegues sair sem que ninguém dê por ti?", com o botão azul "Começar" por baixo. Carrega em "Começar": o texto da cena na folha, e as duas escolhas em caixas de contorno azul, numeradas a vermelho na margem. Carrega em "Nova cena", no menu: por baixo de "Código da cena", a ajuda em itálico.
+
+    No separador "Rede", cada página traz agora dois pedidos: o da página e o do `estilos.css`. Ao contrário do `include`, que junta os bocados no servidor, o `<link>` do cabeçalho faz o browser pedir a folha à parte. Rever: [Uma página são muitos pedidos](../01-do-pedido-a-resposta.md#uma-página-são-muitos-pedidos). Se a página aparecer com a letra e as cores do browser, vê [A página aparece sem o aspeto do jogo](#a-página-aparece-sem-o-aspeto-do-jogo).
+
+Se continuas o laboratório numa aula seguinte, repete os passos 3 a 5 e retoma no passo ou na fase em que paraste. As partidas não passam de uma aula para a outra: a partir da fase 5, o jogo guarda-as na memória e perde-as quando para. Se a fase onde retomas fala de uma partida que já não tens, faz outra, com as escolhas que o texto diz.
 
 ## Fase 1: O HTTP não se lembra de nada
 
@@ -145,7 +250,7 @@ Fazes a lista "Por onde passaste" na página de cada cena, com a primeira ideia 
    ```ejs
        <% if (percurso.length > 0) { %>
          <h2>Por onde passaste</h2>
-         <ol>
+         <ol class="percurso">
            <% for (const codigo of percurso) { %>
              <li><%= codigo %></li>
            <% } %>
@@ -153,7 +258,7 @@ Fazes a lista "Por onde passaste" na página de cada cena, com a primeira ideia 
        <% } %>
    ```
 
-   Sem percurso, a página não mostra a lista nem o título. Guarda.
+   Sem percurso, a página não mostra a lista nem o título. A classe `percurso` desenha a lista como um caminho a lápis. Guarda.
 
 5. Abre `http://localhost:3000/`, carrega em "Começar" e depois em "Sair para o corredor" e em "Subir as escadas". O que deves ver: a página "O primeiro andar" e, por baixo das escolhas, "Por onde passaste", com `inicio`, `corredor` e `escadas`. Se aparecer `{"erro":"Erro interno do servidor"}`, vê [percurso is not defined ou cenaAtual is not defined](#percurso-is-not-defined-ou-cenaatual-is-not-defined).
 
@@ -181,7 +286,7 @@ Recarregar a página depois de uma escolha faz outra vez a escolha, porque cada 
          <%# Cada escolha é um botão num formulário com POST, porque muda a partida.
              O i é a posição da escolha na lista, a contar do 0. O jogador conta as
              escolhas a partir do 1, e por isso o caminho leva i + 1. %>
-         <ol>
+         <ol class="escolhas">
            <% for (let i = 0; i < cena.escolhas.length; i++) { %>
              <li>
                <form method="post" action="/cenas/<%= cena.codigo %>/escolhas/<%= i + 1 %>">
@@ -220,11 +325,11 @@ Recarregar a página depois de uma escolha faz outra vez a escolha, porque cada 
 
 5. Na janela normal, abre `http://localhost:3000/` e carrega em "Começar". No separador "Rede", marca a opção que mantém a lista entre páginas, "Preserve log" ("Manter registo"), no topo do separador. Depois carrega em "Sair para o corredor".
 
-   O que deves ver: a página "O corredor do rés-do-chão", com o endereço `/cenas/corredor` na barra. No separador "Rede", a escolha deu dois pedidos. Primeiro, o `1`, com o método `POST` e o código 303; logo a seguir, o `corredor`, com o método `GET` e o código 200. Clica no `1` e, em "Headers", procura em "Response Headers" (cabeçalhos da resposta) a linha `Location`: diz `/cenas/corredor`. Se a escolha der "Página não encontrada", vê [Uma escolha dá "Página não encontrada"](#uma-escolha-dá-página-não-encontrada).
+   O que deves ver: a página "O corredor do rés-do-chão", com o endereço `/cenas/corredor` na barra. No separador "Rede", a escolha deu dois pedidos, além do `estilos.css`. Primeiro, o `1`, com o método `POST` e o código 303; logo a seguir, o `corredor`, com o método `GET` e o código 200. Clica no `1` e, em "Headers", procura em "Response Headers" (cabeçalhos da resposta) a linha `Location`: diz `/cenas/corredor`. Se a escolha der "Página não encontrada", vê [Uma escolha dá "Página não encontrada"](#uma-escolha-dá-página-não-encontrada).
 
 6. Antes de recarregares a página, prevê: o percurso fica com o corredor duas vezes, como no início da fase? Depois recarrega.
 
-   O que deves ver: o mesmo percurso, `inicio` e `corredor`, e no separador "Rede" um só pedido novo, o `GET` a `corredor`. A página no ecrã é a resposta a um `GET`, e recarregá-la só volta a pedir a página.
+   O que deves ver: o mesmo percurso, `inicio` e `corredor`, e no separador "Rede" só os pedidos de uma página: o `GET` a `corredor` e o do `estilos.css`. A página no ecrã é a resposta a um `GET`, e recarregá-la só volta a pedir a página.
 
 7. Abre o endereço da escolha antiga, `http://localhost:3000/cenas/corredor/escolhas/1`. O que deves ver: a página "Página não encontrada", com o código 404. Já não há nenhuma rota `GET` para este caminho, e quem responde é o middleware final. Depois abre `http://localhost:3000/api/cenas/corredor/escolhas/1`. O que deves ver: a cena da secretaria em JSON, como no passo 2. A API não mudou.
 
@@ -491,7 +596,7 @@ O menu ganha a ligação "Continuar a partida", que leva à cena onde o jogador 
 
    Guarda.
 
-3. Na janela normal, abre `http://localhost:3000/`. O que deves ver: o menu só com "Início" e "Nova cena". O jogo reiniciou quando guardaste o `server.js`, e esta janela já não tem partida. Se aparecer `{"erro":"Erro interno do servidor"}`, vê [Todas as páginas dão um erro interno](#todas-as-páginas-dão-um-erro-interno-com-cannot-read-properties-of-undefined-reading-percurso) e [percurso is not defined ou cenaAtual is not defined](#percurso-is-not-defined-ou-cenaatual-is-not-defined).
+3. Na janela normal, abre `http://localhost:3000/`. O que deves ver: o menu só com as ligações "Início" e "Nova cena". O jogo reiniciou quando guardaste o `server.js`, e esta janela já não tem partida. Se aparecer `{"erro":"Erro interno do servidor"}`, vê [Todas as páginas dão um erro interno](#todas-as-páginas-dão-um-erro-interno-com-cannot-read-properties-of-undefined-reading-percurso) e [percurso is not defined ou cenaAtual is not defined](#percurso-is-not-defined-ou-cenaatual-is-not-defined).
 
 4. Carrega em "Começar", "Sair para o corredor" e "Entrar na secretaria". Depois carrega em "Início", no menu. O que deves ver: a página inicial, com "Continuar a partida" no menu. Carrega nessa ligação: estás outra vez na secretaria, com o percurso `inicio`, `corredor` e `secretaria`. Na janela anónima, abre `http://localhost:3000/`: o menu não tem "Continuar a partida", porque essa janela não tem partida.
 
@@ -515,6 +620,11 @@ if (!SEGREDO) {
 // O motor dos modelos das páginas. O Express procura os modelos na pasta
 // views da pasta de onde arrancas o servidor, que é a raiz do projeto.
 app.set("view engine", "ejs");
+
+// Os ficheiros que vão tal como estão para o browser, como o estilos.css,
+// ficam na pasta public. Um pedido a /estilos.css recebe public/estilos.css.
+// Fica antes do registo: estes pedidos têm resposta aqui, e não enchem o terminal.
+app.use(express.static("public"));
 
 // Middleware de registo: escreve no terminal cada pedido que chega,
 // e passa-o à frente. Está antes das rotas, para ver todos os pedidos.
@@ -656,7 +766,7 @@ Pensa antes de continuares: o guia diz que uma aplicação com autenticação te
 
 ## Fase 11: Terminar a sessão
 
-"Terminar a partida", em cada cena durante uma partida, e "Recomeçar", na cena final, destroem a sessão no servidor e apagam o cookie no browser. Depois confirmas que o cookie copiado deixa de servir. Rever: [Terminar a sessão](../06-cookies-e-sessoes.md#terminar-a-sessão).
+"Desistir e voltar ao início", em cada cena durante uma partida, e "Jogar outra vez", na cena final, destroem a sessão no servidor e apagam o cookie no browser. Depois confirmas que o cookie copiado deixa de servir. Rever: [Terminar a sessão](../06-cookies-e-sessoes.md#terminar-a-sessão).
 
 1. No `paginas.controller.js`, no fim do ficheiro, acrescenta a função que termina a partida:
 
@@ -703,7 +813,7 @@ Pensa antes de continuares: o guia diz que uma aplicação com autenticação te
 
    ```ejs
          <form method="post" action="/partida/fim">
-           <button type="submit">Recomeçar</button>
+           <button type="submit">Jogar outra vez</button>
          </form>
    ```
 
@@ -712,26 +822,26 @@ Pensa antes de continuares: o guia diz que uma aplicação com autenticação te
    ```ejs
          <% if (!cena.final) { %>
            <form method="post" action="/partida/fim">
-             <button type="submit">Terminar a partida</button>
+             <button type="submit" class="secundario">Desistir e voltar ao início</button>
            </form>
          <% } %>
    ```
 
-   Numa cena final, o botão "Recomeçar" já termina a partida, e o "Terminar a partida" não aparece. Guarda.
+   Numa cena final, o botão "Jogar outra vez" já termina a partida, e o "Desistir e voltar ao início" não aparece. A classe `secundario` desenha-o mais discreto do que as escolhas. Guarda.
 
-5. O jogo reiniciou quando guardaste os ficheiros `.js`, e as partidas desapareceram. Prepara outra vez as duas janelas. Na janela normal, abre `http://localhost:3000/` e carrega em "Começar", "Sair para o corredor" e "Subir as escadas". Copia o valor do `fechado.sid` da janela normal para a anónima, como na fase 10, recarrega a página da anónima e carrega lá em "Continuar a partida". O que deves ver: nas duas janelas, a página "O primeiro andar", com o percurso `inicio`, `corredor` e `escadas`, e o botão "Terminar a partida" por baixo dele.
+5. O jogo reiniciou quando guardaste os ficheiros `.js`, e as partidas desapareceram. Prepara outra vez as duas janelas. Na janela normal, abre `http://localhost:3000/` e carrega em "Começar", "Sair para o corredor" e "Subir as escadas". Copia o valor do `fechado.sid` da janela normal para a anónima, como na fase 10, recarrega a página da anónima e carrega lá em "Continuar a partida". O que deves ver: nas duas janelas, a página "O primeiro andar", com o percurso `inicio`, `corredor` e `escadas`, e o botão "Desistir e voltar ao início" por baixo dele.
 
-6. Na janela normal, com o separador "Rede" aberto, carrega em "Terminar a partida". O que deves ver: a página inicial, sem "Continuar a partida" no menu. No separador "Rede", o pedido `fim`, com o método `POST` e o código 303, e em "Response Headers" a linha `Set-Cookie: fechado.sid=; Path=/; Expires=Thu, 01 Jan 1970 00:00:00 GMT`, com o valor vazio e uma data no passado. No separador dos cookies, o `fechado.sid` desapareceu.
+6. Na janela normal, com o separador "Rede" aberto, carrega em "Desistir e voltar ao início". O que deves ver: a página inicial, sem "Continuar a partida" no menu. No separador "Rede", o pedido `fim`, com o método `POST` e o código 303, e em "Response Headers" a linha `Set-Cookie: fechado.sid=; Path=/; Expires=Thu, 01 Jan 1970 00:00:00 GMT`, com o valor vazio e uma data no passado. No separador dos cookies, o `fechado.sid` desapareceu.
 
 7. Antes de recarregares a janela anónima, que ainda tem o valor copiado, prevê: mostra a partida? Depois recarrega a página do primeiro andar, na anónima.
 
    O que deves ver: a página do primeiro andar, sem "Por onde passaste" e sem "Continuar a partida". O cookie ainda está lá, com o valor copiado, mas o `destroy` apagou a sessão no servidor, e aquele identificador já não encontra nada. Se a partida ainda aparecer, vê [Depois de terminar, a janela com o cookie copiado ainda mostra a partida](#depois-de-terminar-a-janela-com-o-cookie-copiado-ainda-mostra-a-partida).
 
-8. Na janela normal, joga até uma cena final: "Começar", "Sair para o corredor", "Subir as escadas" e "Atravessar o passadiço até ao ginásio". O que deves ver: a página "Fechado no ginásio", com "A partida acabou.", o botão "Recomeçar", e o percurso por baixo, sem o botão "Terminar a partida". Carrega em "Recomeçar": voltas à página inicial, sem "Continuar a partida" no menu.
+8. Na janela normal, joga até uma cena final: "Começar", "Sair para o corredor", "Subir as escadas" e "Atravessar o passadiço até ao ginásio". O que deves ver: a página "Fechado no ginásio", com "A partida acabou." rodeado a vermelho e o botão "Jogar outra vez". Por baixo, o percurso, sem o botão "Desistir e voltar ao início". Carrega em "Jogar outra vez": voltas à página inicial, sem "Continuar a partida" no menu.
 
 ### Paragem 11
 
-"Terminar a partida" e "Recomeçar" destroem a sessão no servidor e apagam o cookie no browser, e um cookie copiado antes deixa de servir.
+"Desistir e voltar ao início" e "Jogar outra vez" destroem a sessão no servidor e apagam o cookie no browser, e um cookie copiado antes deixa de servir.
 
 O ficheiro `views/cena.ejs` completo, como deve estar agora:
 
@@ -739,17 +849,17 @@ O ficheiro `views/cena.ejs` completo, como deve estar agora:
 <%# A página de uma cena. Recebe o titulo, a cena, com o texto e as escolhas,
     e o percurso da partida, com os códigos das cenas por onde o jogador passou. %>
 <%- include("partials/cabecalho") %>
-    <p><%= cena.texto %></p>
+    <p class="texto-da-cena"><%= cena.texto %></p>
     <% if (cena.final) { %>
-      <p>A partida acabou.</p>
+      <p class="fim">A partida acabou.</p>
       <form method="post" action="/partida/fim">
-        <button type="submit">Recomeçar</button>
+        <button type="submit">Jogar outra vez</button>
       </form>
     <% } else { %>
       <%# Cada escolha é um botão num formulário com POST, porque muda a partida.
           O i é a posição da escolha na lista, a contar do 0. O jogador conta as
           escolhas a partir do 1, e por isso o caminho leva i + 1. %>
-      <ol>
+      <ol class="escolhas">
         <% for (let i = 0; i < cena.escolhas.length; i++) { %>
           <li>
             <form method="post" action="/cenas/<%= cena.codigo %>/escolhas/<%= i + 1 %>">
@@ -761,27 +871,27 @@ O ficheiro `views/cena.ejs` completo, como deve estar agora:
     <% } %>
     <% if (percurso.length > 0) { %>
       <h2>Por onde passaste</h2>
-      <ol>
+      <ol class="percurso">
         <% for (const codigo of percurso) { %>
           <li><%= codigo %></li>
         <% } %>
       </ol>
       <% if (!cena.final) { %>
         <form method="post" action="/partida/fim">
-          <button type="submit">Terminar a partida</button>
+          <button type="submit" class="secundario">Desistir e voltar ao início</button>
         </form>
       <% } %>
     <% } %>
 <%- include("partials/rodape") %>
 ```
 
-Pensa antes de continuares: se a `terminarPartida` só chamasse o `res.clearCookie`, sem o `destroy`, o que mostrava a janela anónima no passo 7? A resposta: a partida. O `clearCookie` só apaga o cookie do browser que carregou em "Terminar a partida". A sessão continuava no servidor, e quem tivesse uma cópia do cookie continuava com ela. É o `destroy` que conta para a segurança.
+Pensa antes de continuares: se a `terminarPartida` só chamasse o `res.clearCookie`, sem o `destroy`, o que mostrava a janela anónima no passo 7? A resposta: a partida. O `clearCookie` só apaga o cookie do browser que carregou em "Desistir e voltar ao início". A sessão continuava no servidor, e quem tivesse uma cópia do cookie continuava com ela. É o `destroy` que conta para a segurança.
 
 ## Fase 12: Um commit guarda uma fotografia do projeto
 
 Guardas o passo 7 num commit, como guardaste os passos anteriores. Rever: [Um commit guarda uma fotografia do projeto](https://github.com/NunoMACastro/epms-2627-3ig-lp/blob/main/01-acesso-a-dados/03-arquitetura-e-setup-node.md#um-commit-guarda-uma-fotografia-do-projeto).
 
-1. No segundo terminal, corre `git status`, para veres o que mudou desde o commit do passo 6. O que deves ver: oito ficheiros como `modified`, em "Changes not staged for commit" (alterações por preparar). São o `.env.example`, o `package-lock.json`, o `package.json`, o `src/controllers/paginas.controller.js`, o `src/rotas/paginas.rotas.js`, o `src/server.js`, o `views/cena.ejs` e o `views/partials/cabecalho.ejs`. O `.env` não aparece, porque o `.gitignore` o deixa de fora, e com ele o teu segredo.
+1. No segundo terminal, corre `git status`, para veres o que mudou desde o commit do passo 6. O que deves ver: doze ficheiros como `modified`, em "Changes not staged for commit" (alterações por preparar). Seis estão fora da pasta `views`: o `.env.example`, o `package-lock.json`, o `package.json`, o `src/controllers/paginas.controller.js`, o `src/rotas/paginas.rotas.js` e o `src/server.js`. Os outros seis são o `cena.ejs`, o `cena-nova.ejs`, o `erro.ejs`, o `inicio.ejs`, o `partials/cabecalho.ejs` e o `partials/rodape.ejs`. Por baixo, em "Untracked files" (ficheiros novos), a pasta `public/`, com a folha de estilos. O `.env` não aparece, porque o `.gitignore` o deixa de fora, e com ele o teu segredo.
 
 2. Faz o commit e vê o histórico:
 
@@ -817,6 +927,10 @@ O seed escreve `O seed falhou`, ou o jogo escreve `Não foi possível ligar à b
 ### O jogo reinicia e para, com "Failed running 'src/server.js'"
 
 Há um erro num ficheiro `.js`, e o `--watch` fica à espera de que o corrijas. Por cima dessa linha, procura a que começa pelo tipo do erro, como `SyntaxError` ou `Error`: diz o que está mal e, muitas vezes, em que ficheiro. Com `does not provide an export named 'terminarPartida'`, a função está no `import` do router e falta-lhe o `export` no controller, ou o nome está escrito de outra maneira. Se a linha de cima for a do segredo, vê o problema seguinte. Corrige e guarda, e o jogo volta a arrancar sozinho.
+
+### A página aparece sem o aspeto do jogo
+
+A página tem a letra e as cores do browser, sem a folha de caderno, ou `http://localhost:3000/estilos.css` dá "Página não encontrada". O browser não recebe a folha de estilos. No separador "Rede", recarrega a página e procura o pedido `estilos.css`. Com o código 404, confirma que a pasta `public` está na raiz do jogo, ao lado da `views`, e não dentro da `src`. Confirma também que o ficheiro se chama `estilos.css` e que o `server.js` tem o `app.use(express.static("public"));` a seguir ao `app.set`, antes das rotas. Sem nenhum pedido `estilos.css`, falta a linha do `<link>` no `cabecalho.ejs`, ou o `href` não é `/estilos.css`. Se o pedido dá 200 e a página continua sem aspeto, o `estilos.css` ficou vazio ou cortado: copia-o outra vez do exemplo.
 
 ### Falta o SESSION_SECRET no ficheiro .env
 
@@ -856,7 +970,7 @@ Alguns browsers, ou computadores com regras da escola, não deixam editar cookie
 
 ### Depois de terminar, a janela com o cookie copiado ainda mostra a partida
 
-A sessão continua no servidor. Confirma que a `terminarPartida` chama o `req.session.destroy`, e não só o `res.clearCookie`. Confirma também que carregaste em "Terminar a partida", com o `POST` a `fim` no separador "Rede". Se o cookie da janela normal não desapareceu, o nome do `res.clearCookie` não é igual ao do `name`, no `server.js`. Por fim, confirma que a anónima tinha o valor copiado depois do último reinício do jogo, como no passo 5 da [fase 11](#fase-11-terminar-a-sessão), e que recarregaste a página da anónima.
+A sessão continua no servidor. Confirma que a `terminarPartida` chama o `req.session.destroy`, e não só o `res.clearCookie`. Confirma também que carregaste em "Desistir e voltar ao início", com o `POST` a `fim` no separador "Rede". Se o cookie da janela normal não desapareceu, o nome do `res.clearCookie` não é igual ao do `name`, no `server.js`. Por fim, confirma que a anónima tinha o valor copiado depois do último reinício do jogo, como no passo 5 da [fase 11](#fase-11-terminar-a-sessão), e que recarregaste a página da anónima.
 
 ### Please tell me who you are, ou Your name and email address were configured automatically
 
@@ -869,11 +983,12 @@ O Git não tem o teu nome nem o teu email nesta pasta. Uma pasta copiada precisa
 
 ## Antes de terminares
 
+- [ ] O jogo tem o aspeto da folha de caderno, com o `estilos.css` na pasta `public`.
 - [ ] Uma janela normal e uma anónima jogam partidas separadas, cada uma com o seu "Por onde passaste".
 - [ ] Recarregar a página depois de uma escolha não junta outra vez a cena ao percurso, e o separador "Rede" mostra o `POST` com o 303.
 - [ ] "Continuar a partida" aparece no menu só com uma partida em curso, e leva à última cena do percurso.
 - [ ] Viste o `Set-Cookie` e o `Cookie` no separador "Rede", e o `fechado.sid` com o `HttpOnly` e o `SameSite` no separador dos cookies.
-- [ ] Depois de "Terminar a partida", o cookie desapareceu do browser, e o valor copiado para a outra janela deixou de servir.
+- [ ] Depois de "Desistir e voltar ao início", o cookie desapareceu do browser, e o valor copiado para a outra janela deixou de servir.
 - [ ] O segredo está só no `.env`, e o `.env.example` tem a linha `SESSION_SECRET=` vazia.
 - [ ] O `git log --oneline` mostra o commit deste passo no topo.
 - [ ] O jogo está parado.

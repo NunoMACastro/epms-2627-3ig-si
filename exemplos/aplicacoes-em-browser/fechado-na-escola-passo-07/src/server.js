@@ -27,6 +27,11 @@ if (!SEGREDO) {
 // views da pasta de onde arrancas o servidor, que é a raiz do projeto.
 app.set("view engine", "ejs");
 
+// Os ficheiros que vão tal como estão para o browser, como o estilos.css,
+// ficam na pasta public. Um pedido a /estilos.css recebe public/estilos.css.
+// Fica antes do registo: estes pedidos têm resposta aqui, e não enchem o terminal.
+app.use(express.static("public"));
+
 // Middleware de registo: escreve no terminal cada pedido que chega,
 // e passa-o à frente. Está antes das rotas, para ver todos os pedidos.
 app.use((req, res, next) => {

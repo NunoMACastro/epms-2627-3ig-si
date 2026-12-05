@@ -3,14 +3,15 @@
     os erros, com uma mensagem por campo errado. %>
 <%- include("partials/cabecalho") %>
     <% if (Object.keys(erros).length > 0) { %>
-      <p><strong>A cena não foi criada. Corrige os campos assinalados.</strong></p>
+      <p class="aviso">A cena não foi criada. Corrige os campos assinalados.</p>
     <% } %>
     <%# Os maxlength são os limites do contrato, em "O corpo de uma cena".
         Cada campo traz o valor que a rota lhe passou e, se houver, a mensagem
         do erro dentro da etiqueta, para o leitor de ecrã a ler com o campo. %>
     <form method="post" action="/cenas">
       <p>
-        <label for="codigo">Código da cena, como sala-13
+        <label for="codigo">Código da cena
+          <span class="ajuda">Curto e sem espaços, como sala-13. Fica no endereço da cena.</span>
           <% if (erros.codigo) { %><strong><%= erros.codigo %></strong><% } %>
         </label>
         <input id="codigo" name="codigo" maxlength="30" value="<%= valores.codigo %>" required>
@@ -31,7 +32,7 @@
       <fieldset>
         <legend>A primeira escolha</legend>
         <p>
-          <label for="escolha_texto">Texto da escolha
+          <label for="escolha_texto">O que o jogador pode fazer
             <% if (erros.escolha_texto) { %><strong><%= erros.escolha_texto %></strong><% } %>
           </label>
           <input id="escolha_texto" name="escolha_texto" maxlength="80" value="<%= valores.escolha_texto %>" required>

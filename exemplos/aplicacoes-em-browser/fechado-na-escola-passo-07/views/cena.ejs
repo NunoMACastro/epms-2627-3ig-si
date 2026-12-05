@@ -1,17 +1,17 @@
 <%# A página de uma cena. Recebe o titulo, a cena, com o texto e as escolhas,
     e o percurso da partida, com os códigos das cenas por onde o jogador passou. %>
 <%- include("partials/cabecalho") %>
-    <p><%= cena.texto %></p>
+    <p class="texto-da-cena"><%= cena.texto %></p>
     <% if (cena.final) { %>
-      <p>A partida acabou.</p>
+      <p class="fim">A partida acabou.</p>
       <form method="post" action="/partida/fim">
-        <button type="submit">Recomeçar</button>
+        <button type="submit">Jogar outra vez</button>
       </form>
     <% } else { %>
       <%# Cada escolha é um botão num formulário com POST, porque muda a partida.
           O i é a posição da escolha na lista, a contar do 0. O jogador conta as
           escolhas a partir do 1, e por isso o caminho leva i + 1. %>
-      <ol>
+      <ol class="escolhas">
         <% for (let i = 0; i < cena.escolhas.length; i++) { %>
           <li>
             <form method="post" action="/cenas/<%= cena.codigo %>/escolhas/<%= i + 1 %>">
@@ -23,14 +23,14 @@
     <% } %>
     <% if (percurso.length > 0) { %>
       <h2>Por onde passaste</h2>
-      <ol>
+      <ol class="percurso">
         <% for (const codigo of percurso) { %>
           <li><%= codigo %></li>
         <% } %>
       </ol>
       <% if (!cena.final) { %>
         <form method="post" action="/partida/fim">
-          <button type="submit">Terminar a partida</button>
+          <button type="submit" class="secundario">Desistir e voltar ao início</button>
         </form>
       <% } %>
     <% } %>

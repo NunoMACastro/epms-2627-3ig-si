@@ -102,7 +102,7 @@ async function mostrarFormulario(res, estado, valores, erros) {
 
 /** GET /: a página inicial, com a ligação para a primeira cena. */
 export function mostrarInicio(req, res) {
-  res.render("inicio", { titulo: "Início" });
+  res.render("inicio", { titulo: "Consegues sair sem que ninguém dê por ti?" });
 }
 
 /** GET /cenas/:codigo: a página de uma cena, com o percurso da partida. */

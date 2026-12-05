@@ -2,18 +2,20 @@
 
 # Fechado na escola, no fim do passo 7
 
-Este é o jogo Fechado na escola como fica no fim do passo 7, o [laboratório do tema 06 Cookies e sessões](../../../01-aplicacoes-em-browser/laboratorios/06-cookies-e-sessoes-laboratorio.md). O jogo lembra-se da partida de cada browser: cada escolha junta uma cena ao percurso, guardado numa sessão. A página da cena mostra "Por onde passaste", e o menu leva de volta à cena onde o jogador está. "Terminar a partida" apaga a sessão no servidor e o cookie no browser. É usado no tema [06 Cookies e sessões](../../../01-aplicacoes-em-browser/06-cookies-e-sessoes.md).
+Este é o jogo Fechado na escola como fica no fim do passo 7, o [laboratório do tema 06 Cookies e sessões](../../../01-aplicacoes-em-browser/laboratorios/06-cookies-e-sessoes-laboratorio.md). O jogo lembra-se da partida de cada browser: cada escolha junta uma cena ao percurso, guardado numa sessão. A página da cena mostra "Por onde passaste", e o menu leva de volta à cena onde o jogador está. "Desistir e voltar ao início" apaga a sessão no servidor e o cookie no browser. O jogo tem também o seu aspeto, uma folha de caderno à luz da lanterna do telemóvel, que vem pronto no `public/estilos.css`. É usado no tema [06 Cookies e sessões](../../../01-aplicacoes-em-browser/06-cookies-e-sessoes.md).
 
 Parte do [passo 6](https://github.com/NunoMACastro/epms-2627-3ig-lp/blob/main/exemplos/acesso-a-dados/fechado-na-escola-passo-06/README.md), feito em Linguagens de Programação, e é o ponto de partida do passo 8, em Linguagens de Programação. Se faltaste ao passo 7, ou se o teu projeto não arranca, copia esta pasta e continua daqui.
 
 ## O que está nesta pasta
 
-- `src/server.js`: o arranque do jogo, que lê o segredo da sessão do `.env` e não arranca sem ele. Tem o middleware das sessões e o que dá a cena atual a todas as páginas.
-- `src/controllers/paginas.controller.js`: as páginas do jogo, com o percurso da partida na sessão, as escolhas que o juntam e o fim da partida, com o `destroy` e o `clearCookie`.
+- `src/server.js`: o arranque do jogo, que lê o segredo da sessão do `.env` e não arranca sem ele. Tem o middleware das sessões, o que dá a cena atual a todas as páginas e o `express.static`, que envia a pasta `public` ao browser.
+- `public/estilos.css`: o aspeto do jogo, que vem pronto e se copia tal como está.
+- `src/controllers/paginas.controller.js`: as páginas do jogo, com o percurso da partida na sessão, as escolhas que o juntam e o fim da partida, com o `destroy` e o `clearCookie`. A página inicial tem a pergunta do jogo como título.
 - `src/rotas/paginas.rotas.js`: que pedido de página vai para que função do controller, com as escolhas em `POST` e o `POST /partida/fim`.
-- `views/cena.ejs`: a página de uma cena, com uma escolha por botão, "Por onde passaste" e os botões "Terminar a partida" e "Recomeçar".
-- `views/partials/cabecalho.ejs`: o início de todas as páginas, com "Continuar a partida" no menu quando há uma partida.
-- `views/inicio.ejs`, `views/cena-nova.ejs`, `views/erro.ejs` e `views/partials/rodape.ejs`: as outras páginas e o rodapé, como no passo 6.
+- `views/cena.ejs`: a página de uma cena, com uma escolha por botão, "Por onde passaste" e os botões "Desistir e voltar ao início" e "Jogar outra vez".
+- `views/partials/cabecalho.ejs`: o início de todas as páginas, com a ligação ao `estilos.css` e a abertura da folha onde fica cada página. O menu tem o nome do jogo e, quando há uma partida, "Continuar a partida".
+- `views/partials/rodape.ejs`: o fim de todas as páginas, que fecha a folha.
+- `views/inicio.ejs`, `views/cena-nova.ejs` e `views/erro.ejs`: as outras páginas, como no passo 6, com as classes do `estilos.css`. A cena nova ganha a ajuda no código e o rótulo "O que o jogador pode fazer".
 - `contrato-da-api.md`: o contrato da API, igual ao do passo 6. A API não usa a sessão.
 - `src/rotas/cenas.rotas.js`, `src/controllers/cenas.controller.js`, `src/services/cenas.service.js` e `src/repositories/cenas.repository.js`: a API em camadas, como no passo 6.
 - `src/db/mongoose.js`, `src/models/cena.model.js`, `src/seed.js` e `src/medir-procura.js`: a ligação, o modelo, as cenas da base de teste e a medição do índice, como no passo 6.
@@ -44,7 +46,7 @@ npm run seed
 npm run dev
 ```
 
-O que deves ver: o seed escreve `Ligada à base de dados fechado-na-escola-teste`, uma linha com as cenas apagadas e `Inseridas 11 cenas`. O servidor escreve a mesma linha da base e `Fechado na escola em http://localhost:3000`. Sem o segredo, escreve `Falta o SESSION_SECRET no ficheiro .env.` e não arranca. No browser, abre `http://localhost:3000/`, carrega em "Começar" e faz duas escolhas: a página mostra "Por onde passaste", e o menu, "Continuar a partida". Numa janela anónima, o jogo começa sem partida. "Terminar a partida" volta à página inicial, sem "Continuar a partida". Para parar, Ctrl+C.
+O que deves ver: o seed escreve `Ligada à base de dados fechado-na-escola-teste`, uma linha com as cenas apagadas e `Inseridas 11 cenas`. O servidor escreve a mesma linha da base e `Fechado na escola em http://localhost:3000`. Sem o segredo, escreve `Falta o SESSION_SECRET no ficheiro .env.` e não arranca. No browser, abre `http://localhost:3000/`: a página é uma folha de caderno numa mesa escura, com a pergunta "Consegues sair sem que ninguém dê por ti?". Carrega em "Começar" e faz duas escolhas: a página mostra "Por onde passaste", e o menu, "Continuar a partida". Numa janela anónima, o jogo começa sem partida. "Desistir e voltar ao início" volta à página inicial, sem "Continuar a partida". Para parar, Ctrl+C.
 
 Se alguma coisa falhar, os problemas mais comuns estão no fim do laboratório, em [Se alguma coisa falhar](../../../01-aplicacoes-em-browser/laboratorios/06-cookies-e-sessoes-laboratorio.md#se-alguma-coisa-falhar).
 
